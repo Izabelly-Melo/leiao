@@ -52,11 +52,11 @@ func (ar *AuctionRepository) CreateAuction(
 	go func() {
 		select {
 		case <-time.After(getAuctionInterval()):
+			closeCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			defer cancel()
 			update := bson.M{"$set": bson.M{"status": auction_entity.Completed}}
-			_, err := ar.Collection.UpdateOne(ctx, bson.M{"_id": auctionEntity.Id}, update)
-			if err != nil {
+			if _, err := ar.Collection.UpdateOne(closeCtx, bson.M{"_id": auctionEntity.Id}, update); err != nil {
 				logger.Error("Error trying to update auction", err)
-				return
 			}
 		}
 	}()
