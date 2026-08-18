@@ -1,0 +1,11 @@
+# IDE
+.idea/
+.vscode/
+
+# Build
+/auction
+*.exe
+*.out
+
+# OS
+.DS_Store
